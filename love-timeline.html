@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>💕 Our Story</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --pink:    #FF6B9D;
+    --peach:   #FFB347;
+    --mint:    #4ECDC4;
+    --lavender:#C084FC;
+    --yellow:  #FFE66D;
+    --cream:   #FFF8F0;
+    --dark:    #3D2C2C;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ctext y='28' font-size='28'%3E🌸%3C/text%3E%3C/svg%3E") 16 16, auto;
+  }
+
+  /* Floating background emojis */
+  .floaties {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .floaty {
+    position: absolute;
+    font-size: 1.6rem;
+    animation: floatUp linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes floatUp {
+    0%   { transform: translateY(110vh) rotate(0deg);   opacity: 0; }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.5; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 70px 20px 50px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: white;
+    border: 3px solid var(--pink);
+    border-radius: 100px;
+    padding: 6px 22px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--pink);
+    letter-spacing: .06em;
+    margin-bottom: 20px;
+    animation: popIn .6s cubic-bezier(.34,1.56,.64,1) both;
+  }
+
+  .hero h1 {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(2.4rem, 8vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--dark);
+    animation: popIn .7s cubic-bezier(.34,1.56,.64,1) .1s both;
+  }
+
+  .hero h1 span { color: var(--pink); }
+
+  .hero-sub {
+    margin-top: 14px;
+    font-size: 1.1rem;
+    color: #9B7B7B;
+    font-style: italic;
+    animation: popIn .7s cubic-bezier(.34,1.56,.64,1) .2s both;
+  }
+
+  /* Counter */
+  .counter-wrap {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 0 auto 60px;
+    padding: 0 20px;
+    animation: popIn .7s cubic-bezier(.34,1.56,.64,1) .3s both;
+  }
+
+  .counter-box {
+    background: white;
+    border-radius: 20px;
+    padding: 18px 24px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(255,107,157,.15);
+    border: 2.5px solid #FFE4EF;
+    min-width: 80px;
+  }
+
+  .counter-num {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--pink);
+    line-height: 1;
+  }
+
+  .counter-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #C4A0A0;
+    margin-top: 4px;
+    letter-spacing: .05em;
+  }
+
+  .counter-sep {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2.5rem;
+    color: var(--pink);
+    align-self: center;
+    animation: pulse 1s ease-in-out infinite;
+  }
+
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.3)} }
+
+  /* Section title */
+  .section-title {
+    text-align: center;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--pink);
+    margin: 8px auto 0;
+  }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0; bottom: 0;
+    width: 4px;
+    background: linear-gradient(to bottom, var(--pink), var(--lavender), var(--mint), var(--peach));
+    border-radius: 4px;
+  }
+
+  .tl-item {
+    display: flex;
+    justify-content: flex-end;
+    padding-right: calc(50% + 36px);
+    margin-bottom: 48px;
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: all .6s cubic-bezier(.34,1.2,.64,1);
+    position: relative;
+  }
+
+  .tl-item.right {
+    justify-content: flex-start;
+    padding-right: 0;
+    padding-left: calc(50% + 36px);
+    transform: translateX(40px);
+  }
+
+  .tl-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .tl-dot {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: white;
+    border: 3px solid var(--pink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    box-shadow: 0 4px 16px rgba(255,107,157,.25);
+    top: 14px;
+    z-index: 2;
+    transition: transform .3s ease;
+  }
+
+  .tl-card {
+    background: white;
+    border-radius: 20px;
+    padding: 20px 22px;
+    box-shadow: 0 4px 24px rgba(0,0,0,.07);
+    border: 2.5px solid #FFE4EF;
+    max-width: 280px;
+    cursor: pointer;
+    transition: transform .3s ease, box-shadow .3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tl-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .tl-item:nth-child(1) .tl-card::before { background: var(--pink); }
+  .tl-item:nth-child(2) .tl-card::before { background: var(--peach); }
+  .tl-item:nth-child(3) .tl-card::before { background: var(--mint); }
+  .tl-item:nth-child(4) .tl-card::before { background: var(--lavender); }
+  .tl-item:nth-child(5) .tl-card::before { background: var(--yellow); }
+  .tl-item:nth-child(6) .tl-card::before { background: var(--pink); }
+
+  .tl-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 12px 36px rgba(255,107,157,.2);
+  }
+
+  .tl-card:hover ~ .tl-dot,
+  .tl-item:hover .tl-dot {
+    transform: translateX(-50%) scale(1.2) rotate(15deg);
+  }
+
+  .tl-date {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    color: var(--pink);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .tl-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 6px;
+  }
+
+  .tl-desc {
+    font-size: 13.5px;
+    color: #9B7B7B;
+    line-height: 1.6;
+  }
+
+  /* Add memory button */
+  .add-wrap {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    margin-bottom: 80px;
+  }
+
+  .add-btn {
+    background: var(--pink);
+    color: white;
+    border: none;
+    border-radius: 100px;
+    padding: 14px 32px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255,107,157,.4);
+    transition: all .3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .add-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(255,107,157,.5);
+  }
+
+  /* Modal */
+  .modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(61,44,44,.5);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-bg.open { display: flex; }
+
+  .modal {
+    background: var(--cream);
+    border-radius: 28px;
+    padding: 36px 32px;
+    width: 100%;
+    max-width: 420px;
+    animation: popIn .4s cubic-bezier(.34,1.56,.64,1) both;
+    border: 3px solid #FFE4EF;
+  }
+
+  .modal h3 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .modal label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #C4A0A0;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    margin-top: 14px;
+  }
+
+  .modal input, .modal textarea, .modal select {
+    width: 100%;
+    border: 2px solid #FFE4EF;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    color: var(--dark);
+    background: white;
+    outline: none;
+    transition: border-color .2s;
+    resize: none;
+  }
+
+  .modal input:focus, .modal textarea:focus, .modal select:focus {
+    border-color: var(--pink);
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .btn-cancel {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #FFE4EF;
+    border-radius: 100px;
+    background: white;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: .95rem;
+    color: #C4A0A0;
+    cursor: pointer;
+    transition: all .2s;
+  }
+
+  .btn-cancel:hover { border-color: var(--pink); color: var(--pink); }
+
+  .btn-save {
+    flex: 2;
+    padding: 12px;
+    border: none;
+    border-radius: 100px;
+    background: var(--pink);
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: .95rem;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(255,107,157,.4);
+    transition: all .2s;
+  }
+
+  .btn-save:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255,107,157,.5); }
+
+  /* Footer */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 30px 20px 50px;
+    color: #C4A0A0;
+    font-size: 14px;
+  }
+
+  footer .heart {
+    display: inline-block;
+    color: var(--pink);
+    animation: pulse .8s ease-in-out infinite;
+    font-size: 1.2rem;
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(.7); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  /* Confetti burst on click */
+  .burst {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999;
+    font-size: 1.4rem;
+    animation: burst .8s ease-out forwards;
+  }
+
+  @keyframes burst {
+    0%   { opacity: 1; transform: translate(0,0) scale(1); }
+    100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(.3); }
+  }
+
+  @media (max-width: 540px) {
+    .timeline::before { left: 24px; transform: none; }
+    .tl-item, .tl-item.right {
+      justify-content: flex-start;
+      padding-left: 70px;
+      padding-right: 0;
+      transform: translateX(30px);
+    }
+    .tl-dot { left: 24px; transform: translateX(-50%); }
+    .tl-item.visible { transform: translateX(0); }
+    .tl-card { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating background -->
+<div class="floaties" id="floaties"></div>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-badge">✨ Our Love Story ✨</div>
+  <h1>Chuyện của <span>chúng mình</span> 💕</h1>
+  <p class="hero-sub">Mỗi ngày bên nhau là một kỷ niệm đáng nhớ 🌸</p>
+</div>
+
+<!-- Counter -->
+<div class="counter-wrap">
+  <div class="counter-box">
+    <div class="counter-num" id="cnt-years">0</div>
+    <div class="counter-label">Năm</div>
+  </div>
+  <div class="counter-sep">:</div>
+  <div class="counter-box">
+    <div class="counter-num" id="cnt-months">0</div>
+    <div class="counter-label">Tháng</div>
+  </div>
+  <div class="counter-sep">:</div>
+  <div class="counter-box">
+    <div class="counter-num" id="cnt-days">0</div>
+    <div class="counter-label">Ngày</div>
+  </div>
+  <div class="counter-sep">:</div>
+  <div class="counter-box">
+    <div class="counter-num" id="cnt-hours">0</div>
+    <div class="counter-label">Giờ</div>
+  </div>
+  <div class="counter-sep">:</div>
+  <div class="counter-box">
+    <div class="counter-num" id="cnt-mins">0</div>
+    <div class="counter-label">Phút</div>
+  </div>
+  <div class="counter-sep">:</div>
+  <div class="counter-box">
+    <div class="counter-num" id="cnt-secs">0</div>
+    <div class="counter-label">Giây</div>
+  </div>
+</div>
+
+<!-- Timeline -->
+<div class="section-title">📖 Hành trình yêu thương</div>
+
+<div class="timeline" id="timeline">
+
+  <div class="tl-item" data-index="0">
+    <div class="tl-card">
+      <div class="tl-date">Ngày đầu tiên</div>
+      <div class="tl-title">Lần đầu gặp nhau 👀</div>
+      <div class="tl-desc">Cái nhìn đầu tiên, trái tim đã biết rồi đó nghen~ Chỉnh lại ngày và nội dung cho đúng nha!</div>
+    </div>
+    <div class="tl-dot">💘</div>
+  </div>
+
+  <div class="tl-item right" data-index="1">
+    <div class="tl-dot">🥹</div>
+    <div class="tl-card">
+      <div class="tl-date">Ngày đặc biệt</div>
+      <div class="tl-title">Lần đầu hẹn hò ☕</div>
+      <div class="tl-desc">Bụng thì bướm bay, tay thì run run, mà miệng vẫn cố nói chuyện cho bình thường 😂</div>
+    </div>
+  </div>
+
+  <div class="tl-item" data-index="2">
+    <div class="tl-card">
+      <div class="tl-date">Kỷ niệm ngọt ngào</div>
+      <div class="tl-title">Chính thức yêu nhau 💑</div>
+      <div class="tl-desc">Từ hôm đó, mỗi ngày đều có thêm một lý do để mỉm cười 🌷</div>
+    </div>
+    <div class="tl-dot">💞</div>
+  </div>
+
+  <div class="tl-item right" data-index="3">
+    <div class="tl-dot">🎂</div>
+    <div class="tl-card">
+      <div class="tl-date">Sinh nhật</div>
+      <div class="tl-title">Sinh nhật đầu tiên bên nhau 🎉</div>
+      <div class="tl-desc">Không cần quà to, chỉ cần có nhau là đủ rồi. (Nhưng quà to vẫn vui hơn nhé 🤭)</div>
+    </div>
+  </div>
+
+  <div class="tl-item" data-index="4">
+    <div class="tl-card">
+      <div class="tl-date">Chuyến đi</div>
+      <div class="tl-title">Chuyến du lịch cùng nhau ✈️</div>
+      <div class="tl-desc">Đi cùng nhau mới biết ăn gì cũng ngon, chỗ nào cũng đẹp khi có người mình thương bên cạnh 🌅</div>
+    </div>
+    <div class="tl-dot">🗺️</div>
+  </div>
+
+  <div class="tl-item right" data-index="5">
+    <div class="tl-dot">⭐</div>
+    <div class="tl-card">
+      <div class="tl-date">Hôm nay & mãi mãi</div>
+      <div class="tl-title">Còn nhiều kỷ niệm phía trước 🌈</div>
+      <div class="tl-desc">Câu chuyện của chúng mình vẫn đang được viết tiếp... mỗi ngày một trang mới 💕</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Add memory -->
+<div class="add-wrap">
+  <button class="add-btn" onclick="openModal()">
+    ✨ Thêm kỷ niệm mới
+  </button>
+</div>
+
+<!-- Footer -->
+<footer>
+  Được tạo ra với <span class="heart">❤️</span> dành riêng cho người đặc biệt nhất
+</footer>
+
+<!-- Modal -->
+<div class="modal-bg" id="modal" onclick="closeModalBg(event)">
+  <div class="modal">
+    <h3>✨ Thêm kỷ niệm</h3>
+    <label>Emoji</label>
+    <select id="m-emoji">
+      <option>💕</option><option>🥰</option><option>😂</option>
+      <option>🎂</option><option>✈️</option><option>🌸</option>
+      <option>🌅</option><option>🎉</option><option>☕</option>
+      <option>🌈</option><option>⭐</option><option>🥹</option>
+    </select>
+    <label>Thời gian</label>
+    <input type="text" id="m-date" placeholder="VD: 14/02/2024"/>
+    <label>Tiêu đề</label>
+    <input type="text" id="m-title" placeholder="VD: Lần đầu xem phim cùng nhau 🎬"/>
+    <label>Kể thêm chút đi~</label>
+    <textarea id="m-desc" rows="3" placeholder="Kỷ niệm ngọt ngào, hài hước hay cảm động..."></textarea>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Thôi</button>
+      <button class="btn-save" onclick="saveMemory()">Lưu lại 💾</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── CONFIG: đổi ngày bắt đầu yêu ở đây ──────────────────
+  const START_DATE = new Date('2024-02-14T00:00:00');
+  // ─────────────────────────────────────────────────────────
+
+  // Counter
+  function updateCounter() {
+    const now = new Date();
+    let diff = now - START_DATE;
+    if (diff < 0) diff = 0;
+
+    const secs  = Math.floor(diff / 1000);
+    const mins  = Math.floor(secs / 60);
+    const hours = Math.floor(mins / 60);
+    const days  = Math.floor(hours / 24);
+    const months = Math.floor(days / 30.44);
+    const years  = Math.floor(days / 365.25);
+
+    document.getElementById('cnt-years').textContent  = years;
+    document.getElementById('cnt-months').textContent = months % 12;
+    document.getElementById('cnt-days').textContent   = days % 30;
+    document.getElementById('cnt-hours').textContent  = hours % 24;
+    document.getElementById('cnt-mins').textContent   = mins % 60;
+    document.getElementById('cnt-secs').textContent   = secs % 60;
+  }
+
+  updateCounter();
+  setInterval(updateCounter, 1000);
+
+  // Floating emojis
+  const emos = ['💕','🌸','✨','🦋','🌷','💫','🍀','🎀','🌈','💗'];
+  const floaties = document.getElementById('floaties');
+  for (let i = 0; i < 18; i++) {
+    const el = document.createElement('div');
+    el.className = 'floaty';
+    el.textContent = emos[Math.floor(Math.random() * emos.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.animationDuration = (8 + Math.random() * 14) + 's';
+    el.style.animationDelay    = (Math.random() * 12) + 's';
+    el.style.fontSize = (.9 + Math.random() * 1.2) + 'rem';
+    floaties.appendChild(el);
+  }
+
+  // Scroll reveal
+  const items = document.querySelectorAll('.tl-item');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.15 });
+  items.forEach(i => obs.observe(i));
+
+  // Burst on card click
+  document.querySelectorAll('.tl-card').forEach(card => {
+    card.addEventListener('click', e => burst(e.clientX, e.clientY));
+  });
+
+  function burst(x, y) {
+    const bits = ['💕','✨','🌸','💫','🎀'];
+    for (let i = 0; i < 7; i++) {
+      const el = document.createElement('div');
+      el.className = 'burst';
+      el.textContent = bits[Math.floor(Math.random() * bits.length)];
+      el.style.left = x + 'px';
+      el.style.top  = y + 'px';
+      const angle = (Math.random() * 360) * Math.PI / 180;
+      const dist  = 60 + Math.random() * 80;
+      el.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+      el.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 800);
+    }
+  }
+
+  // Modal
+  function openModal() { document.getElementById('modal').classList.add('open'); }
+  function closeModal() { document.getElementById('modal').classList.remove('open'); }
+  function closeModalBg(e) { if (e.target === document.getElementById('modal')) closeModal(); }
+
+  function saveMemory() {
+    const emoji = document.getElementById('m-emoji').value;
+    const date  = document.getElementById('m-date').value.trim();
+    const title = document.getElementById('m-title').value.trim();
+    const desc  = document.getElementById('m-desc').value.trim();
+    if (!title) { alert('Điền tiêu đề đi nào~ 🥺'); return; }
+
+    const tl = document.getElementById('timeline');
+    const count = tl.children.length;
+    const isRight = count % 2 === 1;
+
+    const item = document.createElement('div');
+    item.className = 'tl-item' + (isRight ? ' right' : '');
+
+    const dot = `<div class="tl-dot">${emoji}</div>`;
+    const card = `<div class="tl-card" onclick="bClick(event)">
+      <div class="tl-date">${date || 'Kỷ niệm mới'}</div>
+      <div class="tl-title">${title}</div>
+      <div class="tl-desc">${desc || ''}</div>
+    </div>`;
+
+    item.innerHTML = isRight ? dot + card : card + dot;
+    item.querySelector('.tl-card').addEventListener('click', e => burst(e.clientX, e.clientY));
+    tl.appendChild(item);
+
+    setTimeout(() => {
+      obs.observe(item);
+      item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 50);
+
+    // Clear
+    document.getElementById('m-date').value  = '';
+    document.getElementById('m-title').value = '';
+    document.getElementById('m-desc').value  = '';
+    closeModal();
+    burst(window.innerWidth/2, window.innerHeight/2);
+  }
+</script>
+</body>
+</html>
